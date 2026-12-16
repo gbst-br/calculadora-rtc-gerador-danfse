@@ -328,12 +328,14 @@ type ValoresIBSCBS struct {
 }
 
 type TribIBSCBS struct {
-	GIBSCBS GIBSCBS `xml:"gIBSCBS"`
+	CST        string  `xml:"CST"`        // added in version 1.02
+	CClassTrib string  `xml:"cClassTrib"` // added in version 1.02
+	GIBSCBS    GIBSCBS `xml:"gIBSCBS"`
 }
 
 type GIBSCBS struct {
-	CST        string `xml:"CST"`
-	CClassTrib string `xml:"cClassTrib"`
+	CST        string `xml:"CST"`        // removed in version 1.02
+	CClassTrib string `xml:"cClassTrib"` // removed in version 1.02
 }
 
 type ValoresIBSCBSResp struct {

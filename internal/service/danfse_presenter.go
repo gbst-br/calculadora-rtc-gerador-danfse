@@ -426,8 +426,18 @@ func (p *ServicoApresentacaoDanfse) montarTributacaoIBSCBS(nota models.NFSe) pre
 	cClassTrib := "-"
 	cIndOp := "-"
 	if nota.InfNFSe.IBSCBS != nil && dps.IBSCBS != nil {
-		cst = presentation.TracoSeVazio(dps.IBSCBS.Valores.Trib.GIBSCBS.CST)
-		cClassTrib = presentation.TracoSeVazio(dps.IBSCBS.Valores.Trib.GIBSCBS.CClassTrib)
+		// version 1.01
+		if dps.IBSCBS.Valores.Trib.GIBSCBS.CST != "" {
+			cst = presentation.TracoSeVazio(dps.IBSCBS.Valores.Trib.GIBSCBS.CST)
+			cClassTrib = presentation.TracoSeVazio(dps.IBSCBS.Valores.Trib.GIBSCBS.CClassTrib)
+		}
+
+		// version 1.02
+		if dps.IBSCBS.Valores.Trib.CST != "" {
+			cst = presentation.TracoSeVazio(dps.IBSCBS.Valores.Trib.CST)
+			cClassTrib = presentation.TracoSeVazio(dps.IBSCBS.Valores.Trib.CClassTrib)
+		}
+
 		cIndOp = presentation.TracoSeVazio(dps.IBSCBS.CIndOp)
 	}
 
